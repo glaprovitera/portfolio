@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gonzalo Laprovitera — Geólogo</title>
+<meta name="description" content="Geólogo (UNLP) especializado en geociencias integradas: subsuelo, teledetección y análisis de datos geoespaciales. CV interactivo con experiencia, proyectos, competencias y formación.">
+<link rel="canonical" href="https://cvportfoliolaprovitera.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cvportfoliolaprovitera.netlify.app/">
+<meta property="og:site_name" content="Gonzalo Laprovitera">
+<meta property="og:title" content="Gonzalo Laprovitera — Geólogo">
+<meta property="og:description" content="Geólogo (UNLP) especializado en geociencias integradas: subsuelo, teledetección y análisis de datos geoespaciales. CV interactivo con experiencia, proyectos, competencias y formación.">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gonzalo Laprovitera — Geólogo">
+<meta name="twitter:description" content="Geólogo (UNLP) especializado en geociencias integradas: subsuelo, teledetección y análisis de datos geoespaciales. CV interactivo con experiencia, proyectos, competencias y formación.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxQjFEMUIiLz48cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI0NCIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iIzlDNEEyRSIvPjxyZWN0IHg9IjEwIiB5PSIyNyIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjciIHJ4PSIyIiBmaWxsPSIjQzlCRkE5Ii8+PHJlY3QgeD0iMTAiIHk9IjM4IiB3aWR0aD0iNDQiIGhlaWdodD0iNyIgcng9IjIiIGZpbGw9IiM1QjVENTciLz48cmVjdCB4PSIxMCIgeT0iNDkiIHdpZHRoPSI0NCIgaGVpZ2h0PSI2IiByeD0iMiIgZmlsbD0iI0RBRDZDOSIvPjwvc3ZnPgo=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -320,11 +332,13 @@
   .tabs{
     display:flex;
     gap:0;
+    width:100%;
     border-bottom:1px solid var(--line);
     margin-bottom:56px;
-    overflow-x:auto;
   }
   .tab-btn{
+    flex:1 1 0;
+    min-width:0;
     font-family:var(--mono);
     font-size:12px;
     letter-spacing:0.04em;
@@ -332,12 +346,14 @@
     background:none;
     border:none;
     cursor:pointer;
-    padding:14px 20px 14px 0;
-    margin-right:28px;
+    padding:14px 16px;
+    margin:0;
     position:relative;
-    white-space:nowrap;
+    text-align:left;
     transition:color .3s ease;
   }
+  .tab-btn:first-child{padding-left:0;}
+  .tab-btn:last-child{padding-right:0;}
   .tab-btn .tab-depth{
     display:block;
     font-size:10px;
@@ -348,7 +364,7 @@
   .tab-btn::after{
     content:'';
     position:absolute;
-    left:0; right:20px; bottom:-1px;
+    left:0; right:0; bottom:-1px;
     height:2px;
     background:var(--accent);
     transform:scaleX(0);
@@ -482,7 +498,7 @@
   /* Skills */
   .skill-grid{
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:1fr 1fr 1fr;
     gap:8px 40px;
   }
   .skill-group{
@@ -538,6 +554,9 @@
     h1{font-size:38px;}
     .entry{grid-template-columns:1fr; gap:6px;}
     .skill-grid{grid-template-columns:1fr;}
+    .tab-btn, .tab-btn:first-child, .tab-btn:last-child{font-size:10px; padding:10px 4px; text-align:center; line-height:1.3;}
+    .tab-btn:not(:last-child){border-right:1px solid var(--line);}
+    .tab-btn .tab-depth{display:none;}
     #toolbar{flex-wrap:wrap; height:auto; padding:8px 12px;}
     #themeToggle{bottom:70px; right:20px;}
   }
@@ -566,12 +585,13 @@
     <header class="hero">
       <span class="eyebrow" data-field="perfilEyebrow">Registro estratigráfico — CV</span>
       <h1 data-field="name">Gonzalo Laprovitera</h1>
-      <p class="role" data-field="role">Geólogo, especializado en yacimientos no convencionales</p>
+      <p class="role" data-field="role">Geólogo especializado en geociencias integradas: subsuelo, teledetección y datos</p>
       <div class="hero-meta">
         <span data-field="location">Buenos Aires, Argentina</span>
         <span data-field="langs">Español (nativo) · Inglés (avanzado)</span>
         <a id="emailLink" href="mailto:laprovitera4@gmail.com"><span data-field="email">laprovitera4@gmail.com</span></a>
         <button id="shareBtn" class="share-btn" type="button">Compartir ↗</button>
+        <a id="downloadCvBtn" class="share-btn" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDYgMCBSIC9GNSA3IDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvVGltZXMtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvVGltZXMtSXRhbGljIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKG1haWx0bzpsYXByb3ZpdGVyYTRAZ21haWwuY29tKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDM0MC41Mjg2IDcxNy43MDYxIDQ0MC45MjIxIDcyOC44NjYxIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GNSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0Fubm90cyBbIDUgMCBSIF0gL0NvbnRlbnRzIDE0IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEzIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAKICAvVHJhbnMgPDwKCj4+IC9UeXBlIC9QYWdlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2N2cG9ydGZvbGlvbGFwcm92aXRlcmEubmV0bGlmeS5hcHAvKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDE4OS4xNTYxIDMxNC43MDYxIDMwNS44NjI0IDMyNC42NjYxIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMCAwIG9iago8PAovQW5ub3RzIFsgOSAwIFIgXSAvQ29udGVudHMgMTUgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTMgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTMgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxMiAwIG9iago8PAovQXV0aG9yIChHb256YWxvIExhcHJvdml0ZXJhKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjEzMTQ0NzM0KzAwJzAwJykgL0NyZWF0b3IgKGN2cG9ydGZvbGlvbGFwcm92aXRlcmEubmV0bGlmeS5hcHApIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIxMzE0NDczNCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChDdXJyaWN1bHVtIFZpdGFlKSAvVGl0bGUgKEdvbnphbG8gTGFwcm92aXRlcmEgXDIwNCBDVikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iagoxMyAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDggMCBSIDEwIDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTQgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjE0NQo+PgpzdHJlYW0KR2F0bTw7MDFKTyVZIi9VXm5ZdDdDLylnNW08cSUpOXNWPCRHTEcsakhfJk9sL0FXciMnV0k3W1wqZ0g3SkwnIS1sWUxcW15FZypRJktjTjYrJF4sTF8kRUktMl8rbWIwJmAuJCFAITNZKVQ0VFBfdCFoR1FAbEBDZEI2MSYrOl1jPSFnPlNNVkZfc1MuZ0I+Y0pKY0FUQmFCOCRkM09aWnM0X0RxRGpNUlZBZzE9bW5CNVlTQEVeKDguMnMsXCk+dFNASkhtYS5maCwkVVlALi8wUU4oQFEqc1duNiFmM0VLTHVNczY2a0RjLkdWVmw2THJNYlRPcmpdLUU8QD9jJkkoKXVPWWUxL05LUWkjTjwrJkdBSjE6K05rIzI9WVRdMyVkWzxLLjtMQCwiYmdIQHJZJC9BblBkcHVvTUs4OVBBV2pPTVlfKnEvRUJYNDJFUT0rUllTLjNrK3BRLEZSMD0wSUliQGpAXjkncEYjQk9WJD8sUEg4ODouPEpUTExcMV9kcTIjIVNrMHRkalBldDVzIU5aampwNS9eYW4+TERjQFhvX0VnNiQvU1liYEg/RitocUw9VTJyPjotKjJBMz4hIVxrXWFaYGpZME5fKDhrRiZTYDI2Ill1cUU+XzIyR2coKC1JZ2xQWUNDajIiblNBbiswVEJcPDgwRjluVmRVOldlKG06QD44L2JkYF4oSCVATWpaSmBDcChVUE5WaFhqTT10I08kU1QhN1ZfP1JoRTlXTjVRJzw3My9ONy9zJy5COmRJPGY7XnBMNWdwbHIxJUB1SFlWJEsyTElbcSkmUjBvK1hAUD1EPSFTRFhHLDs1KSRHYUdiakcsQyMsLmIuT3RsaUcxbERSOj0tbzNLU1VWZkMwM2o7NV9mRC4tW1BmaC50OkBuM01YUl40aSNWTF9rXD1VSWdoJTFBKnRmRSpFSjdaJypnQlI9UHUmbyQlUnBBdEgrJU5kRSEyKjw5Ml5BQEtRTmokNFJXQCo7UWxeNilwR3MsQG81TFBkV0VcOl47Vjo0U3RjLiNyU1xvPHRbJmwhJGBmV0ckYT9DWUcpP3ImTE11ZnNUbz5GK1ZoZjJeX3B1aks3KjteOU51bCQvZGJLai1bIj05OlpHYGM6X08zMmRSR0EyQVFcJy9vUDxVWV8xQW1OI1dVclpvPGFvKldVI3RPPVFHLldVWixjZ21PRVFYJWFQVkdJJDNyazYwLHNJZztCZVpgXERxayRXYjNQYGhXcktARkc4VSFkYmhjQDRDKis3ZWRuN0htW2NOaldpTjBtJkFmOillVTNRKkgrayd0Y0ksbDxKJzRAKTpnO0BPMmxuNUdfaCNmcGxOSzhSRV5jOEtGbGMqcmdWVEdFY24lWC42UFBHRnUvNEEwRHRKVUcsOVcwRjo4LixlWFAyZTZWXkptVHJvWjJ1ZTA5SCtMY2RyU0BGYkxMQ2Q8N0FhXzZMVmA9Ykg1JVg0blllJjctLSVPYjE5OE4+Z1RsW0tqZGJzVlMpYDInS0JQZ1RcYkMwT00uJ0dvUl9NX24/NiJWVCRuJjlYPGZTcGZZUWNKWVJWUWg5QnBAOi1cLE5UXjRRISsiKVxXMyFeIktKdCk6NHQkMzFKLmtOdTo1VyFjY2BFVyIiNHNRZjZFPlddPkI0bE5HcSMnS1hsNF87LyViSz1ZNyFbL0BSYlk6XylMYDokbnMjTlMhTTErcVZjOTo2cklpNDcsI21NQUE2PztzPzo0a3NrNVdrOi9MXWtaJzAqRE1QNGVkKVJoa1xBV3Q9SmJpRUs3I241QzxGIjlBZWpMRW9WZV9ZMyFsPTsnImNXN0Z0aSpuaUI1ITU7PlZJVltVUCElWjA+NyFPQVhMLnEnclA+OEVXIiExLXA3cClGX0wvVTZMJGZtMmlSa0tQaj5FNCI8MEwtbj09aTRrazllaGFpTTVXLG1hbilBXWE1UCdSZT09JFVEY0Y8XlRXREBeMjQ5U19JPTdtP05iPktQWSNiPEJYJC5fVFQsazBcKGY5PjA6QUoobG8yKm0mKFYkSDxtWWkkMTs0XkBAbyhBa2ZFTC9VQlpSLTY0TTwsMi9zOGdJQzlnXWlqNClIXCNnLCVuUCkpKGdXRz9YQnE7RyVnYUsqcS4vJHVsMjlIRGErNF0wTFtZK2hGNlAuJjdlLDFBXCRNVV9lKVRnUUAmW1trM11AOm1JM3JfS0lRK15ITVdIN1EiWi0xZzs0WUBiVSZsPztfS0wkIiNaQmlObzJiUW8oUVs0OEFYQk4nImk+VlxaSDtYajFpOW5tSl4vPVZqVE1fOTk9OUU9MUo2SSpsOj8jaV41QD9SVGksbzI9YDxwP2UtZ2JkLV8sakBcP3MxM1RyVkNxL0lpS1RZIilpdDRuRTNPUEFVSik4MWUrNzMldVozcT9WMF9paWRuXCNiPVc6XGAlYkUuNiVrbFlOTXBqQkYzYWttSCIjKih0TSciTC4wZG5GLCZeaE9CZSNQRiFtTWtHRS5iWS8oc2dZV1gjVVJtX0YsYE0zZFBmVmNKTUcxYlVPUzFjPFhEO2UiO21xcWJcLEFoUiNdJTJwO2dPLDV1YVslXUQvK0VhUV0/LU8mMiVYNi9fWzUsXllHWjpyREJZM2BJKjpnY1FwIyhGaGBTRnRcIWFON2U+Rm5ZTTQ8ajBqam49NFtwMW0rQ3AlRGxBPEMmYzM7TWYsPyFXIjloSSZKIyZHXGJRMjAxXyVoKmYodGMrSCoidDoxJ2dDKk4mbi9WWTFWaFsnX0w6VC0wVCtCPEteaFRLKj1HaCMsTnRhRWBcTSprckJobyhiQCdnPSYhMUNqJTE/M2I4bTNyWDNwS2BmTH4+ZW5kc3RyZWFtCmVuZG9iagoxNSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxNDQ3Cj4+CnN0cmVhbQpHYXRtOmdOKTo1JjpOXmxdJm5rOUs0N3VMMD0rRyIrZlQ6Py8qcShoJ2ViR1hMaiE/ZGE+K1hxbF9lOCw2PmRHbGk8PVVrZVllSSdHOTcvKDZwUjVLPVRUUyVAL2xTcU5GPVhJUlpJWUEiNmJlLEc5Kzd1UjwkMSlOMk1iSyZdckxkSmgwIS0qS2o8aFYmVyQyNydvTDljb2JjKyR1WFdWKF1kb3RANScwPnMjOiRPZ0NQTW5wW1wxP2h1O1R1QF5sWjxzJ1lJaCNeT3QySDhUTTomRz9zLDdRZiIsK0knL19rNCE/aTREW11LRmw4KE85a1siQCc3PlRMPE1LImFnWSVzNi9tczk9YFttJUU3VShSLi9gPSxhRSllRktDTUM3QyksakVxVTE/QzI7Wy5vTzhKXC1mPTsnODRKV2FWdVtQMC1FS1dTKGolRV04YFdrZ0gzQFVdQV9lNE1HLUowcHIsTCFbNWhDPFRSZl9DQzxVXHFQOkw8YVtJTENETFRaWjo4Ti9fRk5MOidRQCpKbyldJz1MJUVIQCV0dG4tS1BGTWRsNjRGPycwYU03ZnIlOURPbzxjIyYjPlBPXl1xI21iVFJLLVZFZkNDVUVVNks3MixoMTJjMFdvcD1mPS0iLy5mOmUjXjY3LWdBOzdxWVc+Vz45bz8tLGhdMERIQjZQVzxvKy5kQWhIMzcuVlc8MmB1LmshLmdzNU1lUycoYmJaVDE1PEBfP21LZkxTUVpyPlpOayQjbCRAN2RAWjJSOGUwQGhyUC1UJDZPNUcqI15AIXBxJkRIZVUrTzAjXzs1ZyFfSmstKTYybTMjTkx0W0pKMjYkOCE1V0haLUA/P0NZay9uNiwvT1Qtc0RrW1gpZDMucmk6YU87RkFsNU0layowP3UzSVVdMSlKQmxBcGRhXSYkTzJgK20oUEkwQnI6b3FgYCctRDxkQSZiSyk4cj8oSTxJSWZyVzlyMUA4WlNfM08jTXQlXG87Q0hdIigyQ1dObk9xVz0jMUc+aF4/bzNtbkVwJGBJNlFLbHJmcj0+Tko5bSNyJmRTUV8rVGhjKyg8YjRydUIybjI6WGtBZTQ3cl9DZ0wyJkItcyU4NjJoRUlvN25NTUk4P2ZRNldFRlAoVWZYTk9MZWtWJyQ/XXM9TWBIRjgzTz9KaGlfWGM5ZSklK0ovQylUTFVWVVldQ2tmPC4tPUcsRmVsL2BIVVpvWl4mSUNfclYtSl8oYlhYSXAxSVtJVlJZLjtTO2M8Y2FNXkQ6YEtJPDRrWThuZitZT00zLTEhRFVDSUEuUHRJMis2MnA0bCMuWUcpZFghLU1iQURYJUx1NVUtcnFESkBRSUwlMltQK2RYU1k1UC5EREV1T3FnJm8iTk0+MUI+KTQzMG9PYFwoNk5sM3BlR0pWNWZrXWJLcytlMmFcUCtLJlgrS25LXyRvQjMidWdiRyRiLGFlLGlwUC09UiY+VTdNIURrbFVzUT41MnNNOmVwNCVBZ2ktYDZiZSQoQDBUKEdJYCdlcS02ZF0uTlRoPENkP2pWIUFkJ0xGOixSIzpdUlpcVEJMN10jPSZsWDosck9RNiFgNTIkIXJAaiolZGFEVFhmXFdVV2ZlWTNNMEY6RkxVRjJMMU4rOk8tVl5BIWYiYFVpSiY6IW8sdGApYVdgSkMiN2QoczdocTRzS1AiaztjP1xyckVLLzUjWCxEYyRHNUlATERDX0w7U2FiS1smS3RmWW8/WzhCOSdlckY2QTlmNFAlYkUnS2RxaGxKT3NWSDcsN1k8IShyIU9GQUsxTTJQPktqJkdoVms5JEAwaFAwNVQ9Tjp1Wj1gVypnXiNvUCxPVyN0IkpsQl89X2RgN05TP3JHIzZPYFM8TD1bOT9dYmswPlQyWzIkV1FmNHFsQkBRbzkyKi0/VzJeQUg9cX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMzIgMDAwMDAgbiAKMDAwMDAwMDIzOSAwMDAwMCBuIAowMDAwMDAwMzQ3IDAwMDAwIG4gCjAwMDAwMDA0NTcgMDAwMDAgbiAKMDAwMDAwMDYzOCAwMDAwMCBuIAowMDAwMDAwNzUwIDAwMDAwIG4gCjAwMDAwMDA4NjUgMDAwMDAgbiAKMDAwMDAwMTA4OCAwMDAwMCBuIAowMDAwMDAxMjgzIDAwMDAwIG4gCjAwMDAwMDE1MDcgMDAwMDAgbiAKMDAwMDAwMTU3NyAwMDAwMCBuIAowMDAwMDAxODk4IDAwMDAwIG4gCjAwMDAwMDE5NjUgMDAwMDAgbiAKMDAwMDAwNDIwMiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxmZTdhYzJiY2Y0N2MzZWY5ZTc2ZGY5MTdhNzY4MDUzNj48ZmU3YWMyYmNmNDdjM2VmOWU3NmRmOTE3YTc2ODA1MzY+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDEyIDAgUgovUm9vdCAxMSAwIFIKL1NpemUgMTYKPj4Kc3RhcnR4cmVmCjU3NDEKJSVFT0YK" download="CV-Gonzalo-Laprovitera.pdf" style="text-decoration:none; display:inline-flex; align-items:center;">⇩ CV (PDF)</a>
       </div>
       <div id="shareMsg" class="share-msg" role="status" aria-live="polite"></div>
     </header>
@@ -590,11 +610,14 @@
         <h2>Perfil</h2>
       </div>
       <p class="lede" data-field="perfilText">
-        Geólogo formado en la Universidad Nacional de La Plata, con foco en sedimentología
-        y evaluación de reservorios no convencionales. Mi trabajo de tesis analizó núcleos
-        de la Fm. Quintuco para caracterización de Vaca Muerta, y desde ahí construí experiencia
-        en interpretación de perfiles de pozo, análisis petrográfico y trabajo de campo en
-        el sector de Oil &amp; Gas.
+        Geólogo formado en la Universidad Nacional de La Plata, con una trayectoria que combina
+        subsuelo, teledetección y análisis de datos. Mi tesis analizó núcleos de la Fm. Quintuco
+        para la caracterización de reservorios no convencionales en Vaca Muerta, y desde ahí
+        construí experiencia en interpretación de perfiles de pozo y análisis petrográfico. Hoy
+        trabajo en restitución fotogramétrica y procesamiento de datos geoespaciales en el
+        Gobierno de la Ciudad de Buenos Aires, y co-fundé Satellite Miner, un proyecto de
+        teledetección satelital y geofísica para exploración minera andina. Soy también miembro
+        del comité del SPWLA Argentina Student Chapter (2026–2027).
       </p>
     </section>
 
@@ -631,9 +654,17 @@ Análisis petrográfico
 Ensayos de bombeo</div>
         </div>
         <div class="skill-group">
-          <h3>Herramientas</h3>
-          <div class="skill-list" data-field="competenciasHerramientas">QGIS
-Python (nivel básico)
+          <h3>Geoespacial y teledetección</h3>
+          <div class="skill-list" data-field="competenciasGeoespacial">ArcGIS · Summit Evolution
+QGIS
+Nubes de puntos LiDAR (PDAL)
+Google Earth Engine
+Imágenes satelitales multiespectrales</div>
+        </div>
+        <div class="skill-group">
+          <h3>Datos y herramientas</h3>
+          <div class="skill-list" data-field="competenciasHerramientas">Python · SQL
+Power BI
 Suite Office
 Google Workspace</div>
         </div>
@@ -650,7 +681,7 @@ Google Workspace</div>
     </section>
 
     <footer>
-      Última actualización · 2026
+      Última actualización · diciembre 2026
     </footer>
   </main>
 
@@ -658,6 +689,8 @@ Google Workspace</div>
 /*DEFAULT_STATE_START*/
 const defaultState = {
   experiencia: [
+    {date:"Ago. 2026 — presente", title:"Técnico en Fotogrametría", org:"Gobierno de la Ciudad de Buenos Aires — Subsecretaría de Antropología Urbana", desc:"Restitución fotogramétrica 3D de parcelas y manzanas a partir de fotografías aéreas estereoscópicas (ArcGIS, Summit Evolution), con integración de datos de nubes de puntos LiDAR para análisis urbano."},
+    {date:"2026", title:"Geólogo y Analista Geoespacial (co-fundador)", org:"Satellite Miner", desc:"Procesamiento de imágenes satelitales multiespectrales (Landsat, Sentinel-2) e integración de geofísica pasiva (tomografía de ruido ambiental) para targeting de exploración minera andina."},
     {date:"2023", title:"Pasantía profesional", org:"YPF — Y-TEC", desc:"Participación en tareas de caracterización de reservorio dentro del centro tecnológico de YPF, aplicando herramientas de análisis sedimentológico a problemas reales de la industria."},
     {date:"2022", title:"Programa Deep — foco en logística de supply chain", org:"Halliburton", desc:"Programa de formación con eje en la cadena de suministro de operaciones de pozo, entendiendo la logística detrás de las operaciones técnicas en campo."},
     {date:"2021 — 2022", title:"Asistente técnico de geología", org:"Trabajo de campo", desc:"Asistencia técnica en tareas de campo, incluyendo ensayos de bombeo y relevamiento geológico."},
@@ -668,7 +701,8 @@ const defaultState = {
     {title:"Análisis estratigráfico — sitio arqueológico Quilmes", desc:"Aplicación de criterios de estratigrafía geológica a un contexto de excavación arqueológica en el marco del Museo Brown.", tags:"Estratigrafía, Arqueología"}
   ],
   formacion: [
-    {title:"Licenciatura en Geología", org:"Universidad Nacional de La Plata", thesis:"\"Sedimentología de núcleos de la Fm. Quintuco para la evaluación de reservorios no convencionales — Vaca Muerta\""}
+    {title:"Licenciatura en Geología", org:"Universidad Nacional de La Plata", thesis:"\"Sedimentología de núcleos de la Fm. Quintuco para la evaluación de reservorios no convencionales — Vaca Muerta\""},
+    {title:"Data Science (Python y SQL)", org:"Coderhouse", thesis:"Curso de análisis de datos con Python y SQL; proyecto final de analítica aplicado a un caso de negocio con Power BI."}
   ]
 };
 /*DEFAULT_STATE_END*/
